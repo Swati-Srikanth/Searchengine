@@ -1,0 +1,15 @@
+# Build files
+*.exe
+*.o
+*.obj
+build/
+
+# VS Code
+.vscode/
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+Makefile
