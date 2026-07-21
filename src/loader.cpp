@@ -1,27 +1,45 @@
 #include "../include/loader.h"
 
 #include <filesystem>
-#include <iostream>
+#include <fstream>
+#include <sstream>
 
 namespace fs = std::filesystem;
 
-void loadDocuments(const std::string& folder)
+std::vector<Document> loadDocuments(const std::string& folder)
 {
-    if (!fs::exists(folder))
-    {
-        std::cout << "Folder not found\n";
-        return;
-    }
+    std::vector<Document> documents;
 
-    std::cout << "Scanning " << folder << "\n\n";
+    int currentId = 1;
 
-    for (const auto& entry :
-         fs::recursive_directory_iterator(folder))
+    for (const auto& entry : fs::directory_iterator(folder))
     {
-        if (entry.is_regular_file() &&
-            entry.path().extension() == ".txt")
+        if (!entry.is_regular_file())
         {
-            std::cout << entry.path() << '\n';
+            continue;
         }
+
+        std::ifstream file(entry.path());
+
+        if (!file)
+        {
+            continue;
+        }
+
+        std::stringstream buffer;
+
+        buffer << file.rdbuf();
+
+        Document document;
+
+        document.id = currentId++;
+
+        document.title = entry.path().filename().string();
+
+        document.content = buffer.str();
+
+        documents.push_back(document);
     }
+
+    return documents;
 }

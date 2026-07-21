@@ -1,5 +1,8 @@
 #pragma once
 
 #include <string>
+#include <vector>
 
-void loadDocuments(const std::string& folder);
+#include "document.h"
+
+std::vector<Document> loadDocuments(const std::string& folder);
