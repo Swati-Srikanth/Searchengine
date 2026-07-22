@@ -1,34 +1,37 @@
 #include <iostream>
 #include <vector>
+#include <string>
 
 #include "../include/document.h"
 #include "../include/loader.h"
-#include "../include/indexer.h"
-
+#include "../include/search.h"
 
 int main()
 {
-
     std::vector<Document> documents =
         loadDocuments("data/sample_docs");
 
-
     std::cout << "Documents Loaded : "
               << documents.size()
-              << "\n\n";
+              << "\n";
 
+    SearchEngine searchEngine(documents);
 
-    InvertedIndex index;
+    while (true)
+    {
+        std::string query;
 
+        std::cout << "\nSearch > ";
 
-    index.build(documents);
+        std::getline(std::cin, query);
 
+        if (query == "exit")
+        {
+            break;
+        }
 
-    std::cout << "========= INVERTED INDEX =========\n\n";
-
-
-    index.printIndex();
-
+        searchEngine.search(query);
+    }
 
     return 0;
 }
