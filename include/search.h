@@ -1,10 +1,11 @@
 #pragma once
 
-#include <string>
 #include <vector>
+#include <string>
 
 #include "document.h"
 #include "indexer.h"
+#include "ranker.h"
 
 class SearchEngine
 {
@@ -19,5 +20,4 @@ public:
     SearchEngine(const std::vector<Document>& docs);
 
     void search(const std::string& query);
-
 };

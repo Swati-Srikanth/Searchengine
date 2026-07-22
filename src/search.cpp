@@ -11,27 +11,30 @@ SearchEngine::SearchEngine(const std::vector<Document>& docs)
 
 void SearchEngine::search(const std::string& query)
 {
-    std::vector<int> results = index.search(query);
+    std::vector<int> ids = index.search(query);
 
-    if(results.empty())
+    if(ids.empty())
     {
         std::cout << "\nNo documents found.\n";
-
         return;
     }
 
+    std::vector<SearchResult> results =
+        rankDocuments(documents,
+                      ids,
+                      query);
+
     std::cout << "\nFound "
               << results.size()
-              << " document(s).\n\n";
+              << " document(s)\n\n";
 
-    for(int id : results)
+    for(const SearchResult& result : results)
     {
-        for(const Document& doc : documents)
-        {
-            if(doc.id == id)
-            {
-                std::cout << doc.title << '\n';
-            }
-        }
+        std::cout << result.document.title
+                  << "\n";
+
+        std::cout << "Score : "
+                  << result.score
+                  << "\n\n";
     }
 }
